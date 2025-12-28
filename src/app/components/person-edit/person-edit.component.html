@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <h2>{{ isEditMode ? 'Edit Person' : 'Add New Person' }}</h2>
+
+  <form [formGroup]="personForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        id="name" 
+        formControlName="name"
+        [class.is-invalid]="personForm.get('name')?.invalid && personForm.get('name')?.touched">
+      <div class="invalid-feedback" *ngIf="personForm.get('name')?.invalid && personForm.get('name')?.touched">
+        Name is required (min 2 characters)
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="age">Age</label>
+      <input 
+        type="number" 
+        class="form-control" 
+        id="age" 
+        formControlName="age"
+        [class.is-invalid]="personForm.get('age')?.invalid && personForm.get('age')?.touched">
+      <div class="invalid-feedback" *ngIf="personForm.get('age')?.invalid && personForm.get('age')?.touched">
+        Age must be between 0 and 150
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="gender">Gender</label>
+      <select 
+        class="form-control" 
+        id="gender" 
+        formControlName="gender"
+        [class.is-invalid]="personForm.get('gender')?.invalid && personForm.get('gender')?.touched">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+      <div class="invalid-feedback" *ngIf="personForm.get('gender')?.invalid && personForm.get('gender')?.touched">
+        Gender is required
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="mobileNumber">Mobile Number</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        id="mobileNumber" 
+        formControlName="mobileNumber"
+        [class.is-invalid]="personForm.get('mobileNumber')?.invalid && personForm.get('mobileNumber')?.touched">
+      <div class="invalid-feedback" *ngIf="personForm.get('mobileNumber')?.invalid && personForm.get('mobileNumber')?.touched">
+        Mobile number must be 10-15 digits
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success mr-2" [disabled]="personForm.invalid || loading">
+      {{ loading ? 'Saving...' : 'Save' }}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">
+      Cancel
+    </button>
+  </form>
+</div>

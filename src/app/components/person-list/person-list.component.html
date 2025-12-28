@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <h2>Person Management</h2>
+  
+  <button class="btn btn-primary mb-3" (click)="addPerson()">
+    Add New Person
+  </button>
+
+  <div *ngIf="loading" class="text-center">
+    <p>Loading...</p>
+  </div>
+
+  <table class="table table-striped" *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Mobile Number</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let person of persons">
+        <td>{{ person.name }}</td>
+        <td>{{ person.age }}</td>
+        <td>{{ person.gender }}</td>
+        <td>{{ person.mobileNumber }}</td>
+        <td>
+          <button class="btn btn-sm btn-info mr-2" (click)="editPerson(person._id)">
+            Edit
+          </button>
+          <button class="btn btn-sm btn-danger" (click)="deletePerson(person._id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="persons.length === 0">
+        <td colspan="5" class="text-center">No persons found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
